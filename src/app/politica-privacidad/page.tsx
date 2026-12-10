@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import { getGeneratorBySlug } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/pageMetadata";
 import PoliticaPrivacidadGenerator from "@/components/generators/PoliticaPrivacidadGenerator";
 import SeoGuideSection from "@/components/SeoGuideSection";
 import ProximamenteBanner from "@/components/ProximamenteBanner";
 
 const info = getGeneratorBySlug("politica-privacidad");
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: info.seoTitle,
   description: info.seoDescription,
-  alternates: { canonical: "/politica-privacidad/" },
-};
+  path: "/politica-privacidad/",
+});
 
 export default function PoliticaPrivacidadPage() {
   return (
