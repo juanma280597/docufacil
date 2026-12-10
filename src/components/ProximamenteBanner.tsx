@@ -7,15 +7,15 @@ export default function ProximamenteBanner() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <span className="inline-block rounded-full bg-teal-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal-300">
-              Próximamente en DocuFácil
+              Más adelante en DocuFácil
             </span>
             <h2 className="mt-2 text-xl font-bold sm:text-2xl">
-              Paquetes editables en Word (.docx) y Firma Electrónica
+              Plantillas editables en Word (.docx)
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              Todos nuestros generadores en PDF seguirán siendo gratis. Muy pronto podrás
-              adquirir paquetes de plantillas editables revisadas por abogados o firmar
-              documentos con validez legal desde tu celular.
+              Los generadores en PDF siguen siendo gratis. Más adelante queremos
+              ofrecer archivos .docx para que ajustes el texto en tu computadora.
+              Los documentos de este sitio son formatos informativos de uso cotidiano.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -25,7 +25,7 @@ export default function ProximamenteBanner() {
             </div>
             <div className="flex items-center gap-2 rounded-xl bg-white/10 px-4 py-3 text-sm font-medium">
               <PenTool className="h-4 w-4 text-teal-300" />
-              Firma Electrónica
+              Texto editable
             </div>
           </div>
         </div>

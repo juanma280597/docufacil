@@ -54,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${plusJakarta.variable} h-full`}>
+    <html lang="es-MX" className={`${plusJakarta.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased">
         {ADSENSE_CLIENT && (
           <Script

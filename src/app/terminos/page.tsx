@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Términos de Uso y Descargo Legal",
   description: "Condiciones de uso y descargo de responsabilidad legal de DocuFácil.",
-  alternates: {
-    canonical: "/terminos/",
-  },
-};
+  path: "/terminos/",
+});
 
 export default function TerminosPage() {
   return (

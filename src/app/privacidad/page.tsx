@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/pageMetadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Política de Privacidad",
   description: "Política de Privacidad y manejo de datos de DocuFácil.",
-  alternates: {
-    canonical: "/privacidad/",
-  },
-};
+  path: "/privacidad/",
+});
 
 export default function PrivacidadPage() {
   return (

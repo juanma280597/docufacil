@@ -112,10 +112,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Anuncio */}
-      <div className="mx-auto mt-8 max-w-7xl px-4 sm:px-6">
-        <AdSlot />
-      </div>
+      <AdSlot className="mx-auto mt-8 max-w-7xl px-4 sm:px-6" />
 
       {/* Catálogo de los 6 generadores */}
       <section id="documentos" className="mx-auto mt-10 max-w-7xl px-4 sm:px-6">
