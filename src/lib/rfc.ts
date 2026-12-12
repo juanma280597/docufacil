@@ -107,6 +107,26 @@ function calcularDigitoVerificador(rfc12: string): string {
   return resultado.toString();
 }
 
+/**
+ * Verifica que una fecha en formato AAAA-MM-DD exista en el calendario
+ * (meses de 1 a 12, días válidos según el mes y años bisiestos).
+ */
+export function esFechaCalendarioValida(fecha: string): boolean {
+  const coincidencia = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fecha);
+  if (!coincidencia) return false;
+
+  const anio = Number(coincidencia[1]);
+  const mes = Number(coincidencia[2]);
+  const dia = Number(coincidencia[3]);
+
+  if (anio < 1 || mes < 1 || mes > 12 || dia < 1) return false;
+
+  const esBisiesto = (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
+  const diasPorMes = [31, esBisiesto ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+  return dia <= diasPorMes[mes - 1];
+}
+
 export interface ResultadoRFC {
   rfc10: string;
   homoclave: string;
@@ -134,7 +154,7 @@ export function calcularRFC(params: {
   }
 
   const partesFecha = fechaNacimiento.split("-");
-  if (partesFecha.length !== 3) {
+  if (!esFechaCalendarioValida(fechaNacimiento)) {
     return {
       rfc10: "",
       homoclave: "",

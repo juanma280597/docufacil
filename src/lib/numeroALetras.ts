@@ -105,6 +105,8 @@ function decenas(num: number): string {
           return "CATORCE";
         case 5:
           return "QUINCE";
+        case 6:
+          return "DIECISÉIS";
         default:
           return "DIECI" + unidades(unidad);
       }
@@ -112,6 +114,14 @@ function decenas(num: number): string {
       switch (unidad) {
         case 0:
           return "VEINTE";
+        case 1:
+          return "VEINTIÚN";
+        case 2:
+          return "VEINTIDÓS";
+        case 3:
+          return "VEINTITRÉS";
+        case 6:
+          return "VEINTISÉIS";
         default:
           return "VEINTI" + unidades(unidad);
       }
@@ -203,7 +213,7 @@ function miles(num: number): string {
   const cientos = Math.floor(num / divisor);
   const resto = num - cientos * divisor;
 
-  const strMiles = seccion(num, divisor, "UN MIL", "MIL");
+  const strMiles = seccion(num, divisor, "MIL", "MIL");
   const strCentenas = centenas(resto).trim();
 
   if (strMiles === "") return strCentenas;

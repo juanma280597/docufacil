@@ -5,7 +5,7 @@ import { CheckCircle2, Copy } from "lucide-react";
 import SplitGeneratorLayout, { WizardStep } from "@/components/SplitGeneratorLayout";
 import { CheckboxField, SelectField, TextField } from "@/components/FormField";
 import { buildFichaRfcPdf, FichaRfcData } from "@/lib/documentBuilders";
-import { calcularRFC } from "@/lib/rfc";
+import { calcularRFC, esFechaCalendarioValida } from "@/lib/rfc";
 import { hoyLocal } from "@/lib/date";
 
 interface RfcFormState {
@@ -56,10 +56,18 @@ const EXAMPLE_STATE: RfcFormState = {
 export default function CalculadoraRfcGenerator() {
   const [state, setState] = useState<RfcFormState>(INITIAL_STATE);
   const [copied, setCopied] = useState(false);
+  // El input type="date" deja el valor vacío cuando se escribe una fecha imposible
+  // (p. ej. 30/02/1985) y marca validity.badInput sin disparar onChange;
+  // lo revisamos al salir del campo (onBlur) para avisar.
+  const [fechaIncompleta, setFechaIncompleta] = useState(false);
 
   const update = <K extends keyof RfcFormState>(key: K, val: RfcFormState[K]) => {
     setState((prev) => ({ ...prev, [key]: val }));
   };
+
+  const fechaNoExiste =
+    fechaIncompleta ||
+    (state.fechaNacimiento !== "" && !esFechaCalendarioValida(state.fechaNacimiento));
 
   const resultado = useMemo(() => {
     return calcularRFC({
@@ -95,6 +103,7 @@ export default function CalculadoraRfcGenerator() {
 
   const pdfData: FichaRfcData = {
     ...state,
+    fechaNacimiento: fechaNoExiste ? "" : state.fechaNacimiento,
     rfcCalculado: resultado.rfcCompleto,
   };
 
@@ -130,8 +139,25 @@ export default function CalculadoraRfcGenerator() {
             label="Fecha de nacimiento"
             type="date"
             value={state.fechaNacimiento}
-            onChange={(e) => update("fechaNacimiento", e.target.value)}
+            onChange={(e) => {
+              setFechaIncompleta(e.target.validity.badInput);
+              update("fechaNacimiento", e.target.value);
+            }}
+            onBlur={(e) => setFechaIncompleta(e.target.validity.badInput)}
+            aria-invalid={fechaNoExiste || undefined}
+            aria-describedby={fechaNoExiste ? "error-fecha-nacimiento" : undefined}
+            className={fechaNoExiste ? "!border-red-500" : ""}
           />
+          {fechaNoExiste && (
+            <p
+              id="error-fecha-nacimiento"
+              role="alert"
+              className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-700"
+            >
+              La fecha de nacimiento no existe en el calendario. Revisa el día, el mes y el año
+              (por ejemplo, febrero no tiene 30 días).
+            </p>
+          )}
 
           {/* Resultado en vivo destacado */}
           <div className="rounded-2xl border-2 border-teal-600 bg-teal-50 p-4 text-center">
@@ -254,8 +280,14 @@ export default function CalculadoraRfcGenerator() {
       filename={`ficha-rfc-${rfcMostrado || "mexico"}.pdf`}
       steps={steps}
       buildPdf={() => buildFichaRfcPdf(pdfData)}
-      onFillExample={() => setState(EXAMPLE_STATE)}
-      onReset={() => setState(INITIAL_STATE)}
+      onFillExample={() => {
+        setFechaIncompleta(false);
+        setState(EXAMPLE_STATE);
+      }}
+      onReset={() => {
+        setFechaIncompleta(false);
+        setState(INITIAL_STATE);
+      }}
       depValue={{ state, rfcMostrado }}
     />
   );
