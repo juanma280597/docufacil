@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import { getGeneratorBySlug } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/pageMetadata";
 import ReciboPagoGenerator from "@/components/generators/ReciboPagoGenerator";
 import SeoGuideSection from "@/components/SeoGuideSection";
 import ProximamenteBanner from "@/components/ProximamenteBanner";
 
 const info = getGeneratorBySlug("recibo-pago");
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: info.seoTitle,
   description: info.seoDescription,
-  alternates: { canonical: "/recibo-pago/" },
-};
+  path: "/recibo-pago/",
+});
 
 export default function ReciboPagoPage() {
   return (

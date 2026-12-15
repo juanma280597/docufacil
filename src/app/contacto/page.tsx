@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 
+const CONFIGURED_CONTACT_EMAIL = "juanma280597+docufacil@gmail.com";
+const envContactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
 const CONTACT_EMAIL =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contacto@docufacil.pages.dev";
+  envContactEmail && envContactEmail !== "contacto@docufacil.pages.dev"
+    ? envContactEmail
+    : CONFIGURED_CONTACT_EMAIL;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contacto",
   description: "Ponte en contacto con el equipo de DocuFácil.",
-  alternates: {
-    canonical: "/contacto/",
-  },
-};
+  path: "/contacto/",
+});
 
 export default function ContactoPage() {
   return (

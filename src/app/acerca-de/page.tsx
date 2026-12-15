@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/pageMetadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Acerca de DocuFácil",
-  description: "Conoce la misión de DocuFácil: hacer los documentos cotidianos accesibles para todos.",
-  alternates: {
-    canonical: "/acerca-de/",
-  },
-};
+  description:
+    "Conoce la misión de DocuFácil: hacer los documentos cotidianos accesibles para todos.",
+  path: "/acerca-de/",
+});
 
 export default function AcercaDePage() {
   return (

@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import { getGeneratorBySlug } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/pageMetadata";
 import CalculadoraRfcGenerator from "@/components/generators/CalculadoraRfcGenerator";
 import SeoGuideSection from "@/components/SeoGuideSection";
 import ProximamenteBanner from "@/components/ProximamenteBanner";
 
 const info = getGeneratorBySlug("calculadora-rfc");
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: info.seoTitle,
   description: info.seoDescription,
-  alternates: { canonical: "/calculadora-rfc/" },
-};
+  path: "/calculadora-rfc/",
+});
 
 export default function CalculadoraRfcPage() {
   return (
